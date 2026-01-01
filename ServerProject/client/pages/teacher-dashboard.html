@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>לוח בקרה - מורה</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512'%3E%3Cpath fill='%23667eea' d='M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9v4.9c0 52.7 25.6 99.4 65.1 128.5-.2 4.9-.1 9.8.6 14.6 2.4 16.1 13.2 28.2 29.2 33 12.1 3.6 24.8 1.9 35.6-4.5 7.9-4.7 13.8-11.4 16.8-19.2 18.6-48.8 51.9-84.3 92.6-98.2 8.1-2.8 13-11.1 10.2-19.2s-11.1-13-19.2-10.2c-49.8 17.1-91.6 58.6-114.3 113.1-5.1-1.4-9.3-4.3-11.9-8.6-.9-1.5-1.3-3.2-1.2-4.9 0-1.6.4-3.2 1.2-4.6 2.6-4.6 7.6-7.7 13.1-8.1 1.1-.1 2.2-.1 3.3 0 .2 0 .4 0 .6 0 .2 0 .4 0 .6 0 1.1.1 2.2.1 3.3 0 5.5.4 10.5-3.5 13.1-8.1.8-1.4 1.2-3 1.2-4.6.1-1.7-.3-3.4-1.2-4.9-2.6-4.3-6.8-7.2-11.9-8.6 22.7-54.5 64.5-96 114.3-113.1 8.1-2.8 13-11.1 10.2-19.2s-11.1-13-19.2-10.2c-40.7 14-74 49.4-92.6 98.2-3-7.8-8.9-14.5-16.8-19.2-10.8-6.4-23.5-8.1-35.6-4.5-16 4.8-26.8 16.9-29.2 33-.7 4.8-.8 9.7-.6 14.6C73.6 395.3 48 348.6 48 295.9v-4.9c0-32.1 9.3-62.6 25.7-88.4L320 256l256.5-92.5c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L295.7 36.1C288.1 33.4 280.1 32 272 32h48z'/%3E%3C/svg%3E" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>מערכת הגשת מטלות</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#submissions" class="nav-link" onclick="scrollToSection('submissionsList')">
+                        <i class="fas fa-file-alt animated-icon"></i>
+                        הגשות תלמידים
+                    </a>
+                    <a href="#averages" class="nav-link" onclick="scrollToSection('averagesList')">
+                        <i class="fas fa-chart-bar animated-icon"></i>
+                        ממוצעי ציונים
+                    </a>
+                    <button class="theme-toggle" onclick="toggleTheme()" title="החלף מצב">
+                        <i class="fas fa-moon animated-icon" id="themeIcon"></i>
+                    </button>
+                </div>
+                <div class="nav-user">
+                    <div class="user-info">
+                        <div class="user-name" id="userName">שם המורה</div>
+                        <div class="user-role" id="userRole">מורה</div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        יציאה
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">לוח בקרה - מורה</h1>
+                <p class="page-subtitle">ניהול מטלות והגשות</p>
+            </div>
+
+            <!-- כפתורי פעולה ---->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="showCreateForm()">
+                    <i class="fas fa-plus"></i>
+                    צור מטלה חדשה
+                </button>
+            </div>
+
+            <!-- הגשות תלמידים ---->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-file-alt"></i>
+                        הגשות תלמידים
+                    </h2>
+                </div>
+                <div id="submissionsList" class="submissions-grid">
+                    <!-- הגשות יטענו כאן ---->
+                </div>
+            </div>
+
+            <!-- ממוצעי ציונים ---->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-chart-bar"></i>
+                        ממוצעי ציונים
+                    </h2>
+                </div>
+                <div id="averagesList" class="averages-grid">
+                    <!-- ממוצעים יטענו כאן ---->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- מודל יצירת מטלה ---->
+    <div class="modal" id="createModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">יצירת מטלה חדשה</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="createAssignmentForm">
+                <div class="form-group">
+                    <label for="assignmentTitle">כותרת המטלה *</label>
+                    <input type="text" id="assignmentTitle" name="title" class="form-control" 
+                           placeholder="הזן כותרת למטלה" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="assignmentDescription">תיאור המטלה *</label>
+                    <textarea id="assignmentDescription" name="description" class="form-control" 
+                              rows="4" placeholder="הזן תיאור מפורט למטלה" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="dueDate">תאריך הגשה *</label>
+                    <input type="datetime-local" id="dueDate" name="dueDate" class="form-control" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        צור מטלה
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- מודל מתן ציון ---->
+    <div class="modal" id="gradeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">מתן ציון להגשה</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="gradeSubmissionForm">
+                <input type="hidden" id="gradeStudentId" name="studentId">
+                <input type="hidden" id="gradeAssignmentId" name="assignmentId">
+                
+                <div class="form-group">
+                    <label for="grade">ציון (0-100) *</label>
+                    <input type="number" id="grade" name="grade" class="form-control" 
+                           min="0" max="100" placeholder="הזן ציון" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="feedback">משוב (אופציונלי)</label>
+                    <textarea id="feedback" name="feedback" class="form-control" 
+                              rows="3" placeholder="הזן משוב לתלמיד"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-star"></i>
+                        שמור ציון
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>טוען...</p>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-design">Designed by <strong>Ayala & Tamar</strong></p>
+            <p class="footer-copyright">&copy; 2025 כל הזכויות שמורות</p>
+        </div>
+    </footer>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/teacher-dashboard.js"></script>
+</body>
+</html>

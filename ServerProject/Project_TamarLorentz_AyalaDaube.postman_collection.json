@@ -1,0 +1,1093 @@
+{
+	"info": {
+		"_postman_id": "dd9a7725-9cf5-4671-a6bf-17a22fcf0e2e",
+		"name": "Project_TamarLorentz_AyalaDaube",
+		"description": "קובץ Postman לבדיקת כל הפונקציונליות של המערכת\nכולל: Middleware, Error Handler, בדיקות הרשאה, ותכונות DB",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49468875"
+	},
+	"item": [
+		{
+			"name": "1. רישום משתמשים",
+			"item": [
+				{
+					"name": "רישום תלמידה 1 - שרה",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"student001\",\n    \"name\": \"שרה כהן\",\n    \"email\": \"sarah@student.com\",\n    \"password\": \"StrongPass123!\",\n    \"role\": \"Student\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "רישום תלמידה 2 - רבקה",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"student002\",\n    \"name\": \"רבקה לוי\",\n    \"email\": \"rivka@student.com\",\n    \"password\": \"SecurePass456!\",\n    \"role\": \"Student\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "רישום תלמידה 3 - מרים",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"student003\",\n    \"name\": \"מרים דוד\",\n    \"email\": \"miriam@student.com\",\n    \"password\": \"MyPass789!\",\n    \"role\": \"Student\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "רישום מורה 1 - רבקה שווארץ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"teacher001\",\n    \"name\": \"רבקה שווארץ\",\n    \"email\": \"rivka.schwartz@teacher.com\",\n    \"password\": \"TeacherPass123!\",\n    \"role\": \"Teacher\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "רישום מורה 2 - חנה גולדברג",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"teacher002\",\n    \"name\": \"חנה גולדברג\",\n    \"email\": \"chana.goldberg@teacher.com\",\n    \"password\": \"ProfPass456!\",\n    \"role\": \"Teacher\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "רישום מורה 3 - אסתר רוזנברג",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"teacher003\",\n    \"name\": \"אסתר רוזנברג\",\n    \"email\": \"esther.rosenberg@teacher.com\",\n    \"password\": \"DrPass789!\",\n    \"role\": \"Teacher\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. בדיקות שגיאות רישום (Validation & DB Constraints)",
+			"item": [
+				{
+					"name": "שגיאה - סיסמה חלשה (Required validation)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"student004\",\n    \"name\": \"רחל פרידמן\",\n    \"email\": \"rachel@student.com\",\n    \"password\": \"123\",\n    \"role\": \"Student\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "שגיאה - אימייל כפול (Unique constraint)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"student005\",\n    \"name\": \"לאה גרינברג\",\n    \"email\": \"sarah@student.com\",\n    \"password\": \"AnotherPass123!\",\n    \"role\": \"Student\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "שגיאה - שדות חסרים (Required fields)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"student006\",\n    \"email\": \"incomplete@student.com\",\n    \"role\": \"Student\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. התחברות משתמשים",
+			"item": [
+				{
+					"name": "התחברות תלמידה 1 - שרה",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"student001\",\n    \"password\": \"StrongPass123!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "התחברות תלמידה 2 - רבקה",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('studentToken2', response.token);",
+									"    pm.environment.set('studentId2', response.user._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"student002\",\n    \"password\": \"SecurePass456!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "התחברות תלמידה 3- מרים",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('studentToken2', response.token);",
+									"    pm.environment.set('studentId2', response.user._id);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"student003\",\n    \"password\": \"MyPass789!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "התחברות מורה 1 - רבקה שווארץ",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('teacherToken1', response.token);",
+									"    pm.environment.set('teacherId1', response.user._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"teacher001\",\n    \"password\": \"TeacherPass123!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. בדיקות Authentication Middleware",
+			"item": [
+				{
+					"name": "שגיאה - גישה ללא טוקן",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/student/assignments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"student",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "שגיאה - טוקן לא תקין",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "invalid",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/student/assignments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"student",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "הצלחה - טוקן תקין",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiJzdHVkZW50MDAxIiwicm9sZSI6IlN0dWRlbnQiLCJpYXQiOjE3NjY5MzU4OTYsImV4cCI6MTc5ODQ5MzQ5Nn0.4QoY4-kf9V09sKzEpQMuzpSarr7IWpyI67UQ3XC0PZ0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/student/assignments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"student",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "5. בדיקות Authorization (הרשאות)",
+			"item": [
+				{
+					"name": "שגיאה - תלמידה מנסה גישה למורה",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{studentToken1}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/teacher/submissions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"teacher",
+								"submissions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "הצלחה - מורה גישה לאזור מורים",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{teacherToken1}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/teacher/submissions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"teacher",
+								"submissions"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "6. יצירת תרגילים (מורים)",
+			"item": [
+				{
+					"name": "יצירת תרגיל 1 - JavaScript Basics",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{teacherToken1}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"JavaScript Basics\",\n    \"description\": \"תרגיל בסיסי ב-JavaScript - משתנים ופונקציות\",\n    \"dueDate\": \"2026-12-31T23:59:59.000Z\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/teacher/assignments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"teacher",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "יצירת תרגיל 2 - Node.js Server",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{teacherToken1}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Node.js Server\",\n    \"description\": \"בניית שרת Node.js עם Express\",\n    \"dueDate\": \"2026-10-25T23:59:59.000Z\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/teacher/assignments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"teacher",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "שגיאה - תאריך עבר (DB Validation)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{teacherToken1}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"תרגיל עם תאריך עבר\",\n    \"description\": \"תרגיל שלא אמור להיווצר\",\n    \"dueDate\": \"2020-01-01T23:59:59.000Z\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/teacher/assignments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"teacher",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "7. צפייה בתרגילים פתוחים (תלמידות)",
+			"item": [
+				{
+					"name": "תלמידה 1 - צפייה בתרגילים פתוחים",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{studentToken1}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/student/assignments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"student",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "8. הגשת תרגילים",
+			"item": [
+				{
+					"name": "תלמידה 1 - הגשת תרגיל 1",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{studentToken1}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"assignmentId\": \"{{assignmentId1}}\",\n    \"githubLink\": \"https://github.com/sarah/javascript-basics\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/student/submissions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"student",
+								"submissions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "תלמידה 2 - הגשת תרגיל 1 עם שותפה",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{studentToken2}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"assignmentId\": \"{{assignmentId1}}\",\n    \"githubLink\": \"https://github.com/rivka/javascript-basics\",\n    \"partnerId\": \"student003\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/student/submissions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"student",
+								"submissions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "שגיאה - שותפה לא קיימת",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{studentToken1}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"assignmentId\": \"{{assignmentId2}}\",\n    \"githubLink\": \"https://github.com/sarah/nodejs-server\",\n    \"partnerId\": \"nonexistent_student\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/student/submissions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"student",
+								"submissions"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "9. צפייה בהגשות אישיות",
+			"item": [
+				{
+					"name": "תלמידה 1 - צפייה בהגשות שלי",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{studentToken1}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/student/submissions/me",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"student",
+								"submissions",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "תלמידה 2 - צפייה בהגשות שלי",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{studentToken2}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/student/submissions/me",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"student",
+								"submissions",
+								"me"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "10. מתן ציונים (מורים)",
+			"item": [
+				{
+					"name": "מורה - מתן ציון לתלמידה 1",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{teacherToken1}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"grade\": 95,\n    \"feedback\": \"עבודה מצוינת! הקוד נקי ומובן.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/teacher/submissions/{{studentId1}}/{{assignmentId1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"teacher",
+								"submissions",
+								"{{studentId1}}",
+								"{{assignmentId1}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "מורה - מתן ציון לתלמידה 2",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{teacherToken1}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"grade\": 88,\n    \"feedback\": \"עבודה טובה, יש מקום לשיפור בתיעוד.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/teacher/submissions/{{studentId2}}/{{assignmentId1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"teacher",
+								"submissions",
+								"{{studentId2}}",
+								"{{assignmentId1}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "תלמידה 3- צפייה בהגשות שלי לאחר מתן ציון כפרטנר",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{studentToken3}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/student/submissions/me",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"student",
+								"submissions",
+								"me"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "11. צפייה בכל ההגשות (מורים)",
+			"item": [
+				{
+					"name": "מורה - צפייה בכל ההגשות",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{teacherToken1}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/teacher/submissions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"teacher",
+								"submissions"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "12. צפייה בממוצעים (מורים)",
+			"item": [
+				{
+					"name": "מורה - צפייה בממוצעים",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{teacherToken1}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/teacher/stats/averages",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"teacher",
+								"stats",
+								"averages"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "13. בדיקות Error Handler",
+			"item": [
+				{
+					"name": "שגיאה - JSON לא תקין",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{teacherToken1}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"תרגיל חדש\",\n    \"description\": \"תיאור\",\n    \"dueDate\": invalid_json_here\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/teacher/assignments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"teacher",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://127.0.0.1:3000",
+			"type": "string"
+		}
+	]
+}
